@@ -39,19 +39,17 @@ const ExperienceCard = ({ experience, index }: { experience: Experience; index: 
 
       {/* Experience Box */}
       <div
-          className={cn(
- "relative rounded-2xl bg-white/[0.03] border border-white/10 p-6",
+        className={cn(
+          "relative rounded-2xl bg-white/[0.03] border border-white/10 p-6",
           "transition-all duration-300 hover:border-primary/50",
           "group-hover:scale-105"
-)}
-        
+        )}
       >
         <div className="space-y-4">
           <div className="flex justify-between items-start">
             <div className="flex items-center space-x-2">
               <Briefcase className="w-5 h-5 text-primary brightness-90 group-hover:brightness-110 transition-all duration-300" />
-                <h3 className="text-xl font-bold text-white group-hover:text-primary
-                 transition-colors">{experience.role}</h3>
+              <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors">{experience.role}</h3>
             </div>
             <motion.span
               whileHover={{ scale: 1.05 }}
@@ -98,9 +96,9 @@ const ExperienceCard = ({ experience, index }: { experience: Experience; index: 
                 )}
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-yellow-400 to-primary opacity-0 group-hover:opacity-100 animate-gradient-xy transition-opacity" />
-                  <ExternalLink className="w-4 h-4 relative z-10 brightness-90 group-hover:brightness-110 transition-all duration-300" />
-                  <span className="relative z-10">View Certificates</span>
-                </Link>
+                <ExternalLink className="w-4 h-4 relative z-10 brightness-90 group-hover:brightness-110 transition-all duration-300" />
+                <span className="relative z-10">View Certificates</span>
+              </Link>
             </motion.div>
           )}
         </div>
@@ -210,6 +208,7 @@ const ExperiencePage = () => {
     <div>
       <NavHeader />
       <div
+        id="work"
         className={cn(
           "min-h-screen py-20 relative overflow-hidden",
           "bg-black/40 backdrop-blur-xl"

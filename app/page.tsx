@@ -5,6 +5,7 @@ import { ContactSection } from "@/components/contact-section";
 import { TechStackSection } from "@/components/tech-stack-section";
 import { ProjectsSection } from "@/components/project-section";
 import Work from "@/components/work";
+import { AchievementsSection } from "@/components/win";
 
 export default function PortfolioPage() {
   return (
@@ -22,6 +23,7 @@ export default function PortfolioPage() {
         <ProjectsSection />
       </section>
         <Work />
+        <AchievementsSection />
       <section id="contact">
         <ContactSection />
       </section>
