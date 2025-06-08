@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Github, Linkedin, Mail, Send } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import { toast } from "sonner"
 
 export function ContactSection() {
@@ -19,45 +19,14 @@ export function ContactSection() {
     setIsSending(true)
 
     try {
-      const webhookUrl = process.env.NEXT_PUBLIC_DISCORD_WEBHOOK_URL
-      if (!webhookUrl) {
-        throw new Error("Discord webhook URL not configured")
-      }
-
-      const currentTime = new Date().toISOString()
-
-      const response = await fetch(webhookUrl, {
+      const response = await fetch("/api/send-email", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          embeds: [{
-            title: "✨ New Portfolio Contact Message",
-            color: 0x6366f1,
-            description: message,
-            author: {
-              name: email,
-              icon_url: "https://cdn.discordapp.com/embed/avatars/0.png"
-            },
-            fields: [
-              {
-                name: "📧 Email",
-                value: email,
-                inline: true
-              },
-              {
-                name: "⏰ Sent At",
-                value: new Date().toLocaleString(),
-                inline: true
-              }
-            ],
-            footer: {
-              text: "Portfolio Contact Form",
-              icon_url: "https://github.com/samrathreddy.png"
-            },
-            timestamp: currentTime
-          }]
+          email,
+          message,
         }),
       })
 
@@ -114,8 +83,8 @@ export function ContactSection() {
               Vrinda
             </h2>
             <p className="text-lg text-gray-400">
-            Thank you for taking the time to explore my portfolio! I'd be happy to connect if you have a hiring opportunity to discuss or an exciting collaboration in mind.  
-            Let's create something amazing together!
+              Thank you for taking the time to explore my portfolio! I'd be happy to connect if you have a hiring opportunity to discuss or an exciting collaboration in mind.  
+              Let's create something amazing together!
             </p>
             <div className="mt-4 flex justify-center">
               <div className="w-32 h-1 bg-gradient-to-r from-primary/40 via-primary to-primary/40 rounded-full" />
@@ -206,4 +175,4 @@ export function ContactSection() {
       </div>
     </section>
   )
-} 
+}
