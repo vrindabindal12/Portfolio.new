@@ -153,6 +153,12 @@ export function NavHeader() {
                 <Link href="#projects" className="text-[#989898] hover:text-white transition-colors text-sm">
                   Projects
                 </Link>
+                <Link href="/Work.ex" className="text-[#989898] hover:text-white transition-colors text-sm">
+                  Work Experience
+                </Link>
+                <Link href="#projects" className="text-[#989898] hover:text-white transition-colors text-sm">
+                  Achievements
+                </Link>
                 <Link href="#contact" className="text-[#989898] hover:text-white transition-colors text-sm">
                   Contact
                 </Link>
