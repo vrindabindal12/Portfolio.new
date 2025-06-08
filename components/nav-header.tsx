@@ -100,7 +100,7 @@ export function NavHeader() {
         >
           <div className="h-16 flex items-center justify-between px-6">
             <Link
-              href="/portfolio"
+              href="/"
               className="text-white hover:text-white/80 transition-colors flex items-center gap-2 shrink-0 relative"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => {
@@ -210,7 +210,7 @@ export function NavHeader() {
 
               <div className="w-px h-6 bg-white/10 mx-2" />
 
-              <Link href="samrath-resume" target="_blank">
+              <Link href="Vrinda-resume" target="_blank">
                 <Button 
                   className="bg-primary hover:bg-primary/90 text-black transition-all relative group overflow-hidden"
                 >
@@ -300,7 +300,7 @@ export function NavHeader() {
                       </div>
                     </Link>
                   </div>
-                  <Link href="samrathresume" target="_blank" className="block">
+                  <Link href="VrindaResume" target="_blank" className="block">
                     <Button 
                       className="w-full bg-primary hover:bg-primary/90 text-black transition-all relative group overflow-hidden"
                     >

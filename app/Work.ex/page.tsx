@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -5,6 +6,8 @@ import { motion, useScroll, useTransform, useSpring, useInView, MotionValue } fr
 import { ExternalLink, Award, Briefcase, Calendar, MapPin, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { NavHeader } from "@/components/nav-header";
+
 
 // Define the type for the experience object
 interface Experience {
@@ -204,52 +207,55 @@ const ExperiencePage = () => {
   ];
 
   return (
-    <div
-      className={cn(
-        "min-h-screen py-20 relative overflow-hidden",
-        "bg-black/40 backdrop-blur-xl"
-      )}
-    >
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-primary/20 via-[#B3B3B3]/20 to-primary/20 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-primary/20 via-[#B3B3B3]/20 to-primary/20 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
-      </div>
-
+    <div>
+      <NavHeader />
       <div
-        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative"
-        style={{
-          paddingTop: `${8 + scrollProgress * 8}px`,
-          paddingLeft: `${scrollProgress * 16}px`,
-          paddingRight: `${scrollProgress * 16}px`,
-        }}
+        className={cn(
+          "min-h-screen py-20 relative overflow-hidden",
+          "bg-black/40 backdrop-blur-xl"
+        )}
       >
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center space-y-4 mb-16"
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-primary/20 via-[#B3B3B3]/20 to-primary/20 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-primary/20 via-[#B3B3B3]/20 to-primary/20 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+        </div>
+
+        <div
+          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative"
+          style={{
+            paddingTop: `${8 + scrollProgress * 8}px`,
+            paddingLeft: `${scrollProgress * 16}px`,
+            paddingRight: `${scrollProgress * 16}px`,
+          }}
         >
-          <h1 className="text-4xl font-bold text-white mb-6 mt-6">
-            My Experiences
-          </h1>
-          <p className="text-lg text-[#989898] max-w-2xl mx-auto">
-            Throughout my professional journey, I've had the opportunity to work with diverse teams and contribute to impactful projects across various domains. Each role has helped me grow technically and strategically—sharpening my problem-solving skills, deepening my understanding of real-world product development, and reinforcing my commitment to delivering high-quality, user-focused solutions.
-          </p>
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center space-y-4 mb-16"
+          >
+            <h1 className="text-4xl font-bold text-white mb-6 mt-6">
+              My Experiences
+            </h1>
+            <p className="text-lg text-[#989898] max-w-2xl mx-auto">
+              Throughout my professional journey, I've had the opportunity to work with diverse teams and contribute to impactful projects across various domains. Each role has helped me grow technically and strategically—sharpening my problem-solving skills, deepening my understanding of real-world product development, and reinforcing my commitment to delivering high-quality, user-focused solutions.
+            </p>
+          </motion.div>
 
-        <div ref={containerRef} className="relative">
-          {/* Timeline line with gradient */}
-          <div className="absolute left-0 top-8 bottom-8 w-0.5 bg-gradient-to-b from-primary to-[#B3B3B3]"></div>
+          <div ref={containerRef} className="relative">
+            {/* Timeline line with gradient */}
+            <div className="absolute left-0 top-8 bottom-8 w-0.5 bg-gradient-to-b from-primary to-[#B3B3B3]"></div>
 
-          {/* Animated train */}
-          <Train scrollYProgress={scrollYProgress} timelineHeight={timelineHeight} />
+            {/* Animated train */}
+            <Train scrollYProgress={scrollYProgress} timelineHeight={timelineHeight} />
 
-          {/* Experience cards */}
-          <div className="space-y-8">
-            {experiences.map((experience, index) => (
-              <ExperienceCard key={index} experience={experience} index={index} />
-            ))}
+            {/* Experience cards */}
+            <div className="space-y-8">
+              {experiences.map((experience, index) => (
+                <ExperienceCard key={index} experience={experience} index={index} />
+              ))}
+            </div>
           </div>
         </div>
       </div>
