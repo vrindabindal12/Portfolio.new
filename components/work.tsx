@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -7,7 +6,6 @@ import { ExternalLink, Award, Briefcase, Calendar, MapPin, Globe } from "lucide-
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { NavHeader } from "@/components/nav-header";
-
 
 // Define the type for the experience object
 interface Experience {
@@ -41,17 +39,19 @@ const ExperienceCard = ({ experience, index }: { experience: Experience; index: 
 
       {/* Experience Box */}
       <div
-        className={cn(
-          "relative rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 p-6",
-          "transition-all duration-300 transform hover:-translate-y-1",
-          "hover:bg-black/50 hover:border-white/20 hover:shadow-[0_20px_30px_rgba(255,255,255,0.05)]"
-        )}
+          className={cn(
+ "relative rounded-2xl bg-white/[0.03] border border-white/10 p-6",
+          "transition-all duration-300 hover:border-primary/50",
+          "group-hover:scale-105"
+)}
+        
       >
         <div className="space-y-4">
           <div className="flex justify-between items-start">
             <div className="flex items-center space-x-2">
-              <Briefcase className="w-5 h-5 text-primary" />
-              <h3 className="text-xl font-bold text-white">{experience.role}</h3>
+              <Briefcase className="w-5 h-5 text-primary brightness-90 group-hover:brightness-110 transition-all duration-300" />
+                <h3 className="text-xl font-bold text-white group-hover:text-primary
+                 transition-colors">{experience.role}</h3>
             </div>
             <motion.span
               whileHover={{ scale: 1.05 }}
@@ -83,7 +83,7 @@ const ExperienceCard = ({ experience, index }: { experience: Experience; index: 
             </div>
           </div>
 
-          <p className="text-[#989898] leading-relaxed">{experience.description}</p>
+          <p className="text-[#989898] leading-relaxed group-hover:text-gray-300 transition-colors">{experience.description}</p>
 
           {experience.certificateLink && (
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -98,9 +98,9 @@ const ExperienceCard = ({ experience, index }: { experience: Experience; index: 
                 )}
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-primary via-yellow-400 to-primary opacity-0 group-hover:opacity-100 animate-gradient-xy transition-opacity" />
-                <ExternalLink className="w-4 h-4 relative z-10" />
-                <span className="relative z-10">View Certificates</span>
-              </Link>
+                  <ExternalLink className="w-4 h-4 relative z-10 brightness-90 group-hover:brightness-110 transition-all duration-300" />
+                  <span className="relative z-10">View Certificates</span>
+                </Link>
             </motion.div>
           )}
         </div>
@@ -179,7 +179,7 @@ const ExperiencePage = () => {
       locationType: "Remote",
       duration: "April 2024 - Present",
       description:
-        "My responsibilities during the internship are:\nA. Engineered and deployed full-stack web applications with a focus on performance, scalability, and accessibility.\nB. Optimized server infrastructure, resulting in a 60% cost reduction through architectural refactoring and database indexing.\nC. Delivered production-grade features with seamless cross-device functionality",
+        "I Engineered and deployed full-stack web applications with a focus on performance, scalability, and accessibility while Optimizing server infrastructure, resulting in a 60% cost reduction through architectural refactoring and database indexing. I Delivered production-grade features with seamless cross-device functionality",
       certificateLink: "",
     },
     {
@@ -190,7 +190,7 @@ const ExperiencePage = () => {
       locationType: "Hybrid",
       duration: "July 2023 - Present",
       description:
-        "As the President of Kalam – The Literary Society, I have led with a vision to foster creativity, communication, and community among students. I spearheaded the planning and execution of over 10+ literary and cultural events, resulting in a 60% increase in society engagement and participation. From inter-college competitions and writing challenges to speaker sessions and JAMs, each initiative was designed to amplify student voices and build a vibrant literary culture on campus. In this role, I’ve not only refined my leadership, event management, and team coordination skills but also championed inclusive participation by integrating digital content strategies, collaborating with other societies, and leveraging social media to expand our reach.",
+        "As the President of Kalam – The Literary Society, I have led with a vision to foster creativity, communication, and community among students. I spearheaded the planning and execution of over 10+ literary and cultural events, resulting in a 60% increase in society engagement and participation. From inter-college competitions and writing challenges to speaker sessions and JAMs, each initiative was designed to amplify student voices and build a vibrant literary culture on campus.",
       certificateLink: "",
     },
     {
@@ -201,7 +201,7 @@ const ExperiencePage = () => {
       locationType: "Hybrid",
       duration: "July 2024 - Present",
       description:
-        "As a committed member of the Namespace Community, I have actively contributed to initiatives that foster technical growth, collaboration, and inclusivity within the developer ecosystem. As a Web Developer for HackHazards 2025—India’s largest community-run hackathon with over 17,000 participants from 25+ countries—I played a key role in engineering and deploying a scalable, responsive platform using Next.js and Tailwind CSS. I’ve helped design impactful programs, improve developer outreach, and strengthen our online presence. These experiences have sharpened my skills in full-stack development, UI/UX collaboration, and cross-functional teamwork.",
+        "As a committed member of the Namespace Community, I have actively contributed to initiatives that foster technical growth, collaboration, and inclusivity within the developer ecosystem. As a Web Developer for HackHazards 2025—India’s largest community-run hackathon with over 17,000 participants from 25+ countries—I played a key role in engineering and deploying a scalable, responsive platform using Next.js and Tailwind CSS.",
       certificateLink: "",
     },
   ];
@@ -231,16 +231,28 @@ const ExperiencePage = () => {
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center space-y-4 mb-16"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="text-center mb-16"
           >
-            <h1 className="text-4xl font-bold text-white mb-6 mt-6">
+            <motion.span
+              className="text-primary text-sm font-medium mb-3 block"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              Explore My Journey
+            </motion.span>
+            <h2 className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-white/90 to-white/80 mb-4">
               My Experiences
-            </h1>
-            <p className="text-lg text-[#989898] max-w-2xl mx-auto">
-              Throughout my professional journey, I&#39;ve had the opportunity to work with diverse teams and contribute to impactful projects across various domains. Each role has helped me grow technically and strategically—sharpening my problem-solving skills, deepening my understanding of real-world product development, and reinforcing my commitment to delivering high-quality, user-focused solutions.
+            </h2>
+            <p className="text-lg text-gray-400">
+              A glimpse into the roles and projects that have shaped my skills in tech and leadership.
             </p>
+            <div className="mt-4 flex justify-center">
+              <div className="w-32 h-1 bg-gradient-to-r from-primary/40 via-primary to-primary/40 rounded-full" />
+            </div>
           </motion.div>
 
           <div ref={containerRef} className="relative">

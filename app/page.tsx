@@ -4,6 +4,7 @@ import { AboutSection } from "@/components/about-section";
 import { ContactSection } from "@/components/contact-section";
 import { TechStackSection } from "@/components/tech-stack-section";
 import { ProjectsSection } from "@/components/project-section";
+import Work from "@/components/work";
 
 export default function PortfolioPage() {
   return (
@@ -13,12 +14,14 @@ export default function PortfolioPage() {
       <section id="about">
         <AboutSection />
       </section>
+    
       <section id="techstack">
         <TechStackSection />
       </section>
       <section id="projects">
         <ProjectsSection />
       </section>
+        <Work />
       <section id="contact">
         <ContactSection />
       </section>

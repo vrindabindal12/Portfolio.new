@@ -138,6 +138,8 @@ export function TechStackSection() {
                   <Image
                     src={tech.icon}
                     alt={tech.name}
+                    width={56} // Matches the w-14 (14rem = 56px at default 1rem = 16px)
+  height={56} // Matches the h-14
                     className="w-14 h-14 object-contain filter brightness-90 group-hover:brightness-110 transition-all duration-300 group-hover:scale-110"
                   />
                 </div>
