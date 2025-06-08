@@ -4,12 +4,9 @@ import { motion } from "framer-motion"
 import { 
   Blocks, 
   Database, 
-  FileJson, 
-  Laptop, 
-  Layout, 
+  Laptop,  
   Server, 
   Webhook,
-  Globe,
   Sparkles
 } from "lucide-react"
 
