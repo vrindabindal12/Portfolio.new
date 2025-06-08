@@ -55,7 +55,7 @@ export function HeroSection() {
 
           {/* Main heading */}
           <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl bg-clip-text text-transparent bg-gradient-to-b from-white to-white/70 animate-fade-in-up">
-            Hi, I'm VRINDA
+            Hi, I&#39;m VRINDA
             <div className="block mt-2">
               <span className="text-primary">Aspiring Software </span>
               <span className="inline-block perspective-1000">

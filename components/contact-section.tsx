@@ -83,8 +83,8 @@ export function ContactSection() {
               Vrinda
             </h2>
             <p className="text-lg text-gray-400">
-              Thank you for taking the time to explore my portfolio! I'd be happy to connect if you have a hiring opportunity to discuss or an exciting collaboration in mind.  
-              Let's create something amazing together!
+              Thank you for taking the time to explore my portfolio! I&#39;d be happy to connect if you have a hiring opportunity to discuss or an exciting collaboration in mind.  
+              Let&#39;s create something amazing together!
             </p>
             <div className="mt-4 flex justify-center">
               <div className="w-32 h-1 bg-gradient-to-r from-primary/40 via-primary to-primary/40 rounded-full" />

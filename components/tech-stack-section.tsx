@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import Image from "next/image"
 
 const techStack = [
   {
@@ -134,7 +135,7 @@ export function TechStackSection() {
                 <div className="relative flex items-center justify-center w-24 h-24 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-primary/50 transition-all duration-300">
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl" />
                   <div className="absolute -inset-px bg-gradient-to-br from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 rounded-2xl blur-md transition-opacity" />
-                  <img
+                  <Image
                     src={tech.icon}
                     alt={tech.name}
                     className="w-14 h-14 object-contain filter brightness-90 group-hover:brightness-110 transition-all duration-300 group-hover:scale-110"

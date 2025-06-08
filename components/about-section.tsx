@@ -140,7 +140,7 @@ export function AboutSection() {
             </div>
             <p className="text-lg text-muted-foreground leading-relaxed">
               I embrace the mindset of a perpetual learner. While I may not claim mastery, 
-              I'm constantly exploring new technologies and leveraging AI to enhance my capabilities. 
+              I&#39;m constantly exploring new technologies and leveraging AI to enhance my capabilities. 
               Every job / project is an opportunity to grow and innovate.
             </p>
           </motion.div>

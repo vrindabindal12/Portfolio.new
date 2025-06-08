@@ -239,7 +239,7 @@ const ExperiencePage = () => {
               My Experiences
             </h1>
             <p className="text-lg text-[#989898] max-w-2xl mx-auto">
-              Throughout my professional journey, I've had the opportunity to work with diverse teams and contribute to impactful projects across various domains. Each role has helped me grow technically and strategically—sharpening my problem-solving skills, deepening my understanding of real-world product development, and reinforcing my commitment to delivering high-quality, user-focused solutions.
+              Throughout my professional journey, I&#39;ve had the opportunity to work with diverse teams and contribute to impactful projects across various domains. Each role has helped me grow technically and strategically—sharpening my problem-solving skills, deepening my understanding of real-world product development, and reinforcing my commitment to delivering high-quality, user-focused solutions.
             </p>
           </motion.div>
 
