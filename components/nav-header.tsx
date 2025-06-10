@@ -2,12 +2,11 @@
 
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { Menu, Github, Linkedin, FileText} from "lucide-react"
+import { Menu, Github, Linkedin, FileText } from "lucide-react"
 import { useEffect, useState, useRef } from "react"
 import { cn } from "@/lib/utils"
 
 export function NavHeader() {
-  const [scrollProgress, setScrollProgress] = useState(0)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [windowWidth, setWindowWidth] = useState(0)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
@@ -18,7 +17,7 @@ export function NavHeader() {
 
   const portfolioText = "Vrinda"
 
-  // Add window width tracking
+  // Window width tracking
   useEffect(() => {
     setWindowWidth(window.innerWidth)
     const handleResize = () => setWindowWidth(window.innerWidth)
@@ -26,7 +25,7 @@ export function NavHeader() {
     return () => window.removeEventListener("resize", handleResize)
   }, [])
 
-  // Add click outside handler
+  // Click outside handler
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -41,62 +40,31 @@ export function NavHeader() {
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
+  // Scroll handler for mobile view
   useEffect(() => {
     const handleScroll = () => {
-      const progress = Math.min(1, window.scrollY / (window.innerHeight * 0.1))
-      setScrollProgress(progress)
+      if (windowWidth < 768) {
+        setIsNavbarVisible(window.scrollY < 50)
+      }
     }
 
     window.addEventListener("scroll", handleScroll)
-    handleScroll()
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
-
-  // Add scroll handler for mobile view
-  useEffect(() => {
-    const handleScroll = () => {
-      if (windowWidth < 768) { // Check if in mobile view
-        setIsNavbarVisible(window.scrollY < 50); // Show navbar if scrolled less than 50px
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [windowWidth]);
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [windowWidth])
 
   return (
     <div className={cn(
-      "fixed left-0 top-0 w-full z-50 flex justify-center pt-2 md:pt-0 transition-all duration-300"
+      "fixed left-0 top-0 w-full z-50 flex justify-center pt-2 md:pt-0 transition-opacity duration-300"
     )}>
-      <div
-        className="w-full px-4 flex justify-center"
-        style={{
-          paddingTop: windowWidth >= 768 ? `${8 + scrollProgress * 8}px` : "8px",
-          paddingLeft: windowWidth >= 768 ? `${scrollProgress * 16}px` : "16px",
-          paddingRight: windowWidth >= 768 ? `${scrollProgress * 16}px` : "16px"
-        }}
-      >
+      <div className="w-full px-4 flex justify-center">
         <nav
           className={cn(
-            "relative w-full rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 md:transition-all md:duration-300 transition-opacity duration-300 ease-in-out transform",
+            "relative w-full rounded-2xl bg-black/40 backdrop-blur-xl border border-white/10 transition-opacity duration-300 ease-in-out transform",
             { 
-              "opacity-0 translate-y-[-100%]": !isNavbarVisible && windowWidth < 768, // Hide navbar with transition
-              "opacity-100 translate-y-0": isNavbarVisible && windowWidth < 768 // Show navbar
+              "opacity-0 translate-y-[-100%]": !isNavbarVisible && windowWidth < 768,
+              "opacity-100 translate-y-0": isNavbarVisible && windowWidth < 768
             }
           )}
-          style={
-            windowWidth >= 768
-              ? {
-                  width: scrollProgress === 0 ? "100%" : `${100 - scrollProgress * 25}%`,
-                  backgroundColor: `rgba(0, 0, 0, ${scrollProgress * 0.4})`,
-                  backdropFilter: `blur(${scrollProgress * 16}px)`,
-                  borderColor: `rgba(255, 255, 255, ${scrollProgress * 0.1})`
-                }
-              : {}
-          }
         >
           <div className="h-16 flex items-center justify-between px-6">
             <Link
@@ -120,7 +88,6 @@ export function NavHeader() {
                         isHovered && letterHovered === -1 ? "animate-pulse" : ""
                       )}
                       style={{
-                        opacity: Math.max(0, 1 - scrollProgress * 2),
                         textShadow: letterHovered === index ? "0 0 20px rgba(255, 255, 0, 0.5)" : "none",
                         transform: `translateY(${letterHovered === index ? "-2px" : "0"})`,
                       }}
@@ -134,9 +101,6 @@ export function NavHeader() {
                 {isHovered && (
                   <div 
                     className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse"
-                    style={{
-                      opacity: Math.max(0, 1 - scrollProgress * 2)
-                    }}
                   />
                 )}
               </div>
@@ -272,8 +236,7 @@ export function NavHeader() {
                   Work Experience
                 </Link>
 
-
-                  <Link
+                <Link
                   href="#achievements"
                   className="block text-[#989898] hover:text-white transition-colors text-sm"
                   onClick={() => setMobileMenuOpen(false)}
@@ -344,4 +307,4 @@ export function NavHeader() {
       </div>
     </div>
   )
-} 
+}
