@@ -29,15 +29,15 @@ export const projects: Project[] = [
     color: "from-[#10B981] to-[#059669]"
   },
   {
-    id: "Xoerox",
-    subtitle: "An AI based OCR tool",
-    title: "Xoerox AI",
-    description: "XOEROX AI is a document processing application that helps in conversion of unstructured data to structure data using Optical Character Recognition (OCR) as well as Open AI for enhanced text extraction and formatting. It allows users to upload PDF files, process them to extract text, and convert the text into structured Markdown as well as in JSON.",
+    id: "Medigo",
+    subtitle: "Accessible Healthcare on the Move",
+    title: "MediGo",
+    description: "MediGo is an innovative healthcare transportation platform that bridges the gap between patients and medical facilities. It features real-time maps to locate the nearest hospitals, an SOS alert system with notifications and SMS support, and integration with NGOs and government schemes for financial aid. MediGo ensures timely, affordable access to healthcare, especially in underserved areas. Built with a user-friendly React frontend and powered by a scalable backend, MediGo aims to revolutionize medical accessibility.",
     preview: "https://hansraj-hack.vercel.app/",
-    tech: ["Express.js", "React", "Node.js", "TypeScript", "Optimal Character Recognition (OCR)", "OpenAI", "Vercel"],
+    tech: ["Express.js", "React", "Node.js", "TypeScript", "Optimal Character Recognition (OCR)", "OpenAI", "Vercel" , "Map APIs", "Twilio API", "Firebase"],
     links: {
       website: "https://hansraj-hack.vercel.app/",
-      github: "https://github.com/samrathreddy/XOEROX",
+      github: "https://github.com/nittish03/HANSRAJ_HACK",
       video: "https://www.loom.com/share/52583e6b1b684f6b8570b6751e286809"
     },
     color: "from-[#4F46E5] to-[#7C3AED]"
