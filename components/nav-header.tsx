@@ -247,6 +247,15 @@ export function NavHeader() {
                 >
                   About
                 </Link>
+
+                <Link
+                  href="#techstack"
+                  className="block text-[#989898] hover:text-white transition-colors text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Tech Stack
+                </Link>
+
                 <Link
                   href="#projects"
                   className="block text-[#989898] hover:text-white transition-colors text-sm"
@@ -254,6 +263,24 @@ export function NavHeader() {
                 >
                   Projects
                 </Link>
+
+                <Link
+                  href="#work"
+                  className="block text-[#989898] hover:text-white transition-colors text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Work Experience
+                </Link>
+
+
+                  <Link
+                  href="#achievements"
+                  className="block text-[#989898] hover:text-white transition-colors text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Achievement
+                </Link>
+
                 <Link
                   href="#contact"
                   className="block text-[#989898] hover:text-white transition-colors text-sm"
