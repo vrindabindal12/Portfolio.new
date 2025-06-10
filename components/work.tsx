@@ -169,17 +169,17 @@ const ExperiencePage = () => {
   }, []);
 
   const experiences: Experience[] = [
-    {
-      role: "Software Developer Intern",
-      company: "Service Brands Tech",
-      employmentType: "Internship",
-      location: "Toronto, Canada",
-      locationType: "Remote",
-      duration: "April 2024 - Present",
-      description:
-        "I Engineered and deployed full-stack web applications with a focus on performance, scalability, and accessibility while Optimizing server infrastructure, resulting in a 60% cost reduction through architectural refactoring and database indexing. I Delivered production-grade features with seamless cross-device functionality",
-      certificateLink: "",
-    },
+    // {
+    //   role: "Software Developer Intern",
+    //   company: "Service Brands Tech",
+    //   employmentType: "Internship",
+    //   location: "Toronto, Canada",
+    //   locationType: "Remote",
+    //   duration: "April 2024 - Present",
+    //   description:
+    //     "I Engineered and deployed full-stack web applications with a focus on performance, scalability, and accessibility while Optimizing server infrastructure, resulting in a 60% cost reduction through architectural refactoring and database indexing. I Delivered production-grade features with seamless cross-device functionality",
+    //   certificateLink: "",
+    // },
     {
       role: "President",
       company: "Kalam",
