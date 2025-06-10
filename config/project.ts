@@ -38,7 +38,7 @@ export const projects: Project[] = [
     links: {
       website: "https://hansraj-hack.vercel.app/",
       github: "https://github.com/nittish03/HANSRAJ_HACK",
-      video: "https://www.loom.com/share/52583e6b1b684f6b8570b6751e286809"
+      video: ""
     },
     color: "from-[#4F46E5] to-[#7C3AED]"
   },
