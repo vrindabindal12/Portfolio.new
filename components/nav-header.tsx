@@ -118,7 +118,7 @@ export function NavHeader() {
                   Projects
                 </Link>
                 <Link href="#work" className="text-[#989898] hover:text-white transition-colors text-sm">
-                  Work Experience
+                  Leadership Roles
                 </Link>
                 <Link href="#achievements" className="text-[#989898] hover:text-white transition-colors text-sm">
                   Achievements
@@ -233,7 +233,7 @@ export function NavHeader() {
                   className="block text-[#989898] hover:text-white transition-colors text-sm"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Work Experience
+                  Leadership Roles
                 </Link>
 
                 <Link

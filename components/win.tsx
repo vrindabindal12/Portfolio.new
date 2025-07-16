@@ -9,7 +9,8 @@ import {
   Trophy,
   Globe,
   BookOpen,
-  Sparkles
+  Sparkles,
+  Brush
 } from "lucide-react"
 
 export function AchievementsSection() {
@@ -42,16 +43,16 @@ export function AchievementsSection() {
       color: "text-green-500"
     },
     {
+      name: "TuteDude Designathon",
+      description: "Ranked 4th in a national level 48-hour online UI/UX design challenge ",
+      icon: Brush,
+      color: "text-cyan-500"
+    },
+       {
       name: "Code With DCG",
       description: "Ranked in the Top 10 out of 1000+ participants at Delhi Technological University",
       icon: Globe,
       color: "text-red-500"
-    },
-    {
-      name: "HansInnoverse",
-      description: "Ranked in the Top 10 out of 300+ teams at Hansraj College",
-      icon: Users,
-      color: "text-pink-500"
     }
   ]
 
@@ -67,6 +68,12 @@ export function AchievementsSection() {
       description: "Ranked in the Top 10 out of 85 teams at Bharati Vidyapeeth’s Hack@BVP in New Delhi.",
       icon: Sparkles,
       color: "text-teal-500"
+    },
+     {
+      name: "HansInnoverse",
+      description: "Ranked in the Top 10 out of 300+ teams at Hansraj College",
+      icon: Users,
+      color: "text-pink-500"
     }
   ]
 
@@ -147,30 +154,32 @@ export function AchievementsSection() {
           </div>
 
           {/* Achievements Grid - Bottom Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto w-full mt-6 lg:mt-8">
-            {bottomRow.map((achievement, index) => (
-              <motion.div
-                key={achievement.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: (index + 6) * 0.1 }}
-              >
-                <div className="group relative flex flex-col items-center justify-center h-full p-8 rounded-xl bg-white/[0.03] border border-white/10 hover:border-yellow-400 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-yellow-400/20 transition-all duration-300">
-                  <div className="relative flex items-center justify-center w-14 h-14">
-                    <div className="absolute inset-0 bg-white/20 rounded-full blur-xl scale-150 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <achievement.icon className={`w-8 h-8 ${achievement.color} transition-transform group-hover:scale-110`} />
-                  </div>
-                  <h3 className="mt-6 text-lg font-medium text-white group-hover:text-primary transition-colors">
-                    {achievement.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground text-center leading-relaxed">
-                    {achievement.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+         {/* Achievements Grid - Bottom Row */}
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto w-full mt-6 lg:mt-8">
+  {bottomRow.map((achievement, index) => (
+    <motion.div
+      key={achievement.name}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: (index + 6) * 0.1 }}
+    >
+      <div className="group relative flex flex-col items-center justify-center h-full p-8 rounded-xl bg-white/[0.03] border border-white/10 hover:border-yellow-400 hover:bg-gradient-to-br hover:from-yellow-500/10 hover:to-yellow-400/20 transition-all duration-300">
+        <div className="relative flex items-center justify-center w-14 h-14">
+          <div className="absolute inset-0 bg-white/20 rounded-full blur-xl scale-150 opacity-0 group-hover:opacity-100 transition-opacity" />
+          <achievement.icon className={`w-8 h-8 ${achievement.color} transition-transform group-hover:scale-110`} />
+        </div>
+        <h3 className="mt-6 text-lg font-medium text-white group-hover:text-primary transition-colors">
+          {achievement.name}
+        </h3>
+        <p className="mt-2 text-sm text-muted-foreground text-center leading-relaxed">
+          {achievement.description}
+        </p>
+      </div>
+    </motion.div>
+  ))}
+</div>
+
         </div>
       </div>
     </section>

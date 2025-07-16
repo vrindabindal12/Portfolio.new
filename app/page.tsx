@@ -19,11 +19,11 @@ export default function PortfolioPage() {
       <section id="techstack">
         <TechStackSection />
       </section>
-      <section id="projects">
-        <ProjectsSection />
-      </section>
         <Work />
         <AchievementsSection />
+         <section id="projects">
+        <ProjectsSection />
+      </section>
       <section id="contact">
         <ContactSection />
       </section>

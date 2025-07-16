@@ -186,14 +186,25 @@ const ExperiencePage = () => {
       employmentType: "Part-time",
       location: "New Delhi, Delhi, India",
       locationType: "Hybrid",
-      duration: "July 2023 - Present",
+      duration: "July 2025 - Present",
       description:
         "As the President of Kalam – The Literary Society, I have led with a vision to foster creativity, communication, and community among students. I spearheaded the planning and execution of over 10+ literary and cultural events, resulting in a 60% increase in society engagement and participation. From inter-college competitions and writing challenges to speaker sessions and JAMs, each initiative was designed to amplify student voices and build a vibrant literary culture on campus.",
       certificateLink: "",
     },
+     {
+      role: "Social Media and Marketting Lead",
+      company: "The NAMESPACE BPIT",
+      employmentType: "Part-time",
+      location: "New Delhi, Delhi, India",
+      locationType: "Hybrid",
+      duration: "July 2025 - Present",
+      description:
+        "At The NAMESPACE BPIT, I’ve had the opportunity to wear multiple hats—leading social media strategy, crafting community campaigns, and amplifying our voice across platforms. My journey also took a technical turn during HackHazards 2025, India’s largest community-led hackathon, where I developed and deployed a high-performance platform using Next.js and Tailwind CSS. With over 17,000 participants from 25+ countries, it was a proud moment to build something that scaled with impact.",
+      certificateLink: "",
+    },
     {
       role: "Junior Council and Technical Team Member",
-      company: "The NAMESPACE Community",
+      company: "The NAMESPACE BPIT",
       employmentType: "Part-time",
       location: "New Delhi, Delhi, India",
       locationType: "Hybrid",
@@ -244,10 +255,10 @@ const ExperiencePage = () => {
               Explore My Journey
             </motion.span>
             <h2 className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-white/90 to-white/80 mb-4">
-              My Experiences
+              Roles I’ve Led
             </h2>
             <p className="text-lg text-gray-400">
-              A glimpse into the roles and projects that have shaped my skills in tech and leadership.
+              A glimpse into the roles and responsibility that have shaped my skills in tech and leadership.
             </p>
             <div className="mt-4 flex justify-center">
               <div className="w-32 h-1 bg-gradient-to-r from-primary/40 via-primary to-primary/40 rounded-full" />
