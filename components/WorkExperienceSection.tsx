@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
-import { useMediaQuery } from 'react-responsive'
 
 interface WorkExperience {
   id: string;
@@ -66,11 +65,10 @@ export function WorkExperienceSection({
         left: Math.random() * 100,
       }))
   )
-  const [isClient, setIsClient] = useState(false)
-  const isMobile = useMediaQuery({ maxWidth: 767 })
 
+  // Removed unused isClient and isMobile variables
   useEffect(() => {
-    setIsClient(true)
+    // If you need client-only logic later, you can add it here
   }, [])
 
   return (
@@ -87,7 +85,7 @@ export function WorkExperienceSection({
       <div className="absolute inset-0 overflow-hidden">
         {orbPositions.map((pos, i) => (
           <div
-            key={i}
+            key={`orb-${i}`}
             className="absolute w-96 h-96 bg-primary/5 rounded-full filter blur-3xl"
             style={{
               top: `${pos.top}%`,
@@ -129,7 +127,7 @@ export function WorkExperienceSection({
 
           {/* Experience Cards */}
           <div className="grid grid-cols-1 gap-32 w-full">
-            {experiences.map((experience, index) => (
+            {experiences.map((experience) => (
               <motion.div
                 key={experience.id}
                 initial={{ opacity: 0, y: 50 }}
@@ -153,7 +151,7 @@ export function WorkExperienceSection({
                   </p>
                   <ul className="list-disc list-inside text-gray-400 text-lg mb-6 transition-colors duration-500 group-hover:text-gray-300">
                     {experience.achievements.map((achievement, idx) => (
-                      <li key={idx}>{achievement}</li>
+                      <li key={`ach-${experience.id}-${idx}`}>{achievement}</li>
                     ))}
                   </ul>
                 </div>
@@ -165,8 +163,7 @@ export function WorkExperienceSection({
 
       <style jsx>{`
         @keyframes float {
-          0%,
-          100% {
+          0%, 100% {
             transform: translateY(0);
           }
           50% {
